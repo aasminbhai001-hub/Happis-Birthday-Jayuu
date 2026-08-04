@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jayuu Birthday Premium v4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:Poppins,sans-serif;background:radial-gradient(circle at top,#3147b7,#070b1f 60%,#02030b);color:#fff}
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+#frontFx{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.star,.fall,.spark{position:absolute;pointer-events:none}
+.star{width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(2)}}
+.screen{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;z-index:10}
+.hide{display:none}
+.card{position:relative;z-index:20;width:min(92%,760px);padding:34px;border-radius:28px;background:rgba(255,255,255,.14);backdrop-filter:blur(18px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+h1{font:70px Great Vibes,cursive}
+.name{font-size:44px;color:#ffe56b}
+#message{white-space:pre-line;min-height:120px;line-height:1.8;margin:18px 0}
+.gift{font-size:120px;cursor:pointer;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-12px) scale(1.05)}}
+button{padding:12px 26px;border:none;border-radius:999px;background:#ff4f93;color:#fff;cursor:pointer}
+.glow{animation:glow 2s infinite alternate}
+@keyframes glow{from{box-shadow:0 0 15px #ff7ab6}to{box-shadow:0 0 40px #ffd3ea}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="frontFx"></div>
+
+<div id="intro" class="screen">
+<h1>A Special Surprise</h1>
+<div style="font-size:30px">For <b>Jayuu</b> 💖</div>
+<div id="gift" class="gift">🎁</div>
+<p>Click the Gift</p>
+</div>
+
+<div id="main" class="screen hide">
+<div class="card glow">
+<h1>Happy Birthday</h1>
+<div class="name">🌸 Jayuu 🌸</div>
+<div style="font-size:82px">🎂</div>
+<div id="message"></div>
+<button id="again">Celebrate Again 🎉</button>
+<p style="margin-top:15px">Made with ❤️ by <b>Aasmin</b></p>
+</div>
+</div>
+
+<script>
+const bg=document.getElementById("bg");
+const front=document.getElementById("frontFx");
+for(let i=0;i<220;i++){
+ const s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"vw";
+ s.style.top=Math.random()*100+"vh";
+ s.style.animationDelay=Math.random()*2+"s";
+ bg.appendChild(s);
+}
+
+// FIX: Flowers/hearts now in FRONT layer (z-index:30)
+function rain(){
+ const icons=["🌸","💖","✨","🦋","🌺"];
+ for(let i=0;i<45;i++){
+   const f=document.createElement("div");
+   f.className="fall";
+   f.textContent=icons[Math.floor(Math.random()*icons.length)];
+   f.style.left=Math.random()*100+"vw";
+   f.style.top="-5vh";
+   f.style.fontSize=(18+Math.random()*18)+"px";
+   front.appendChild(f);
+   const x=(Math.random()*140-70);
+   f.animate([
+    {transform:"translate(0,-5vh) rotate(0deg)",opacity:1},
+    {transform:`translate(${x}px,110vh) rotate(${Math.random()*720}deg)`,opacity:0.9}
+   ],{duration:6000+Math.random()*3000,iterations:Infinity,easing:"linear"});
+ }
+}
+rain();
+
+const text=`May your smile always stay this beautiful. ✨
+
+Keep shining and keep being the wonderful person you are. 💖
+
+Happy Birthday, Jayuu! 🌸
+
+— Your Friend, Aasmin`;
+
+function type(){
+ const m=document.getElementById("message");
+ m.textContent="";
+ let i=0;
+ (function w(){
+   if(i<text.length){
+     m.textContent+=text[i++];
+     setTimeout(w,28);
+   }
+ })();
+}
+
+function burst(){
+ const arr=["🎉","💖","🌸","✨","🎈"];
+ for(let i=0;i<220;i++){
+   const e=document.createElement("div");
+   e.className="spark";
+   e.textContent=arr[Math.floor(Math.random()*arr.length)];
+   e.style.left=Math.random()*100+"vw";
+   e.style.top="-20px";
+   e.style.fontSize=(16+Math.random()*18)+"px";
+   front.appendChild(e);
+   const anim=e.animate([
+    {transform:"translate(0,0)",opacity:1},
+    {transform:`translate(${Math.random()*240-120}px,110vh) rotate(${Math.random()*1080}deg)`,opacity:0}
+   ],{duration:3200+Math.random()*1800,easing:"ease-out"});
+   anim.onfinish=()=>e.remove();
+ }
+}
+
+gift.onclick=()=>{
+ intro.classList.add("hide");
+ main.classList.remove("hide");
+ burst();
+ type();
+};
+
+again.onclick=burst;
+
+// cursor sparkle
+let last=0;
+document.addEventListener("pointermove",ev=>{
+ const now=performance.now();
+ if(now-last<40)return;
+ last=now;
+ const s=document.createElement("div");
+ s.className="spark";
+ s.textContent="✨";
+ s.style.left=ev.clientX+"px";
+ s.style.top=ev.clientY+"px";
+ front.appendChild(s);
+ const a=s.animate([{opacity:1,transform:"translateY(0) scale(1)"},{opacity:0,transform:"translateY(-20px) scale(1.8)"}],{duration:500});
+ a.onfinish=()=>s.remove();
+});
+</script>
+</body>
+</html>
